@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth &amp; Home — Voice Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Demo portal</div>
+      <h1 id="bizName">Hearth &amp; Home Furnishings</h1>
+    </div>
+    <div class="top-actions">
+      <span class="status-label">Agent</span>
+      <span id="modeBadge" class="badge badge-off" title="Which agent is answering">Checking…</span>
+      <select id="langSelect" aria-label="Language hint">
+        <option value="hi">Hindi / Hinglish</option>
+        <option value="en">English</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="testToggle"> Test mode</label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="talk" role="tab">Talk</button>
+    <button class="tab" data-tab="calls" role="tab">Calls</button>
+    <button class="tab" data-tab="tickets" role="tab">Tickets</button>
+    <button class="tab" data-tab="stats" role="tab">Stats</button>
+  </nav>
+
+  <main>
+    <section id="tab-talk" class="panel active">
+      <div>
+        <div id="chat" class="chat" aria-live="polite"></div>
+        <div id="live" class="live" hidden></div>
+      </div>
+
+      <div id="testPanel" class="card test-panel" hidden>
+        <strong>Failure-case tests</strong>
+        <div class="row">
+          <button class="btn ghost" data-test="noisy_line">Noisy line (empty input)</button>
+          <button class="btn ghost" data-test="accent_spelling">Strong accent spelling</button>
+          <button class="btn ghost" data-test="misheard_number">Misheard number</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="micBtn" class="mic" aria-label="Tap to speak" title="Tap to speak">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+        </button>
+        <form id="typeForm" class="typebox" autocomplete="off">
+          <input id="typeInput" type="text" maxlength="300" placeholder="Type here, e.g. mujhe sofa chahiye" aria-label="Type a message">
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+
+      <div class="try">
+        <span class="filter-label">Try saying</span>
+        <div id="samples" class="chips"></div>
+      </div>
+      <div class="row extras">
+        <button id="outboundBtn" class="btn ghost">Agent calls you</button>
+        <button id="summaryBtn" class="btn ghost">Owner voice summary</button>
+        <button id="resetBtn" class="btn ghost">New conversation</button>
+      </div>
+    </section>
+
+    <section id="tab-calls" class="panel">
+      <div>
+        <h2>Calls</h2>
+        <p class="muted">Every conversation with the assistant. Click a row to see the transcript.</p>
+      </div>
+      <div id="callStats" class="stat-grid"></div>
+      <div class="filter-row">
+        <span class="filter-label">Status</span>
+        <div id="callFilters" class="chips"></div>
+      </div>
+      <div class="table-card">
+        <div class="table-head"><h3>Call Records <span id="callCount" class="muted small"></span></h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Caller</th><th>Date / Time</th><th>Turns</th><th>Intent</th><th>Status</th><th>Agent</th></tr></thead>
+            <tbody id="callsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="muted small">Caller names are fictional. Rows marked “sample” are seed data.</p>
+    </section>
+
+    <section id="tab-tickets" class="panel">
+      <div>
+        <h2>Tickets</h2>
+        <p class="muted">Complaints raised by voice. Phone numbers are masked.</p>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Status</span>
+        <div id="ticketFilters" class="chips"></div>
+      </div>
+      <div id="ticketList" class="cards"></div>
+      <h2>Visit bookings</h2>
+      <div id="bookingList" class="cards"></div>
+      <h2>Callbacks</h2>
+      <div id="callbackList" class="cards"></div>
+    </section>
+
+    <section id="tab-stats" class="panel">
+      <div>
+        <h2>Stats</h2>
+        <p class="muted">What the assistant handled in this demo.</p>
+      </div>
+      <div id="statGrid" class="stat-grid"></div>
+    </section>
+  </main>
+
+  <footer class="muted small">Demo data is fictional and kept in memory only. Nothing is stored after a restart.</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

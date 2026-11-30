@@ -1,0 +1,342 @@
+{
+  "business": {
+    "name": "Hearth & Home Furnishings",
+    "short": "Hearth & Home",
+    "tagline": "Furniture and home goods, three showrooms",
+    "agent_name": "Aarohi"
+  },
+  "prefixes": { "ticket": "HH-T", "booking": "HH-V", "callback": "HH-C" },
+  "hours": { "open": 10, "close": 20 },
+  "max_turns": 25,
+  "max_words": 25,
+  "showrooms": [
+    { "id": "sector12", "name": "Sector 12 Showroom", "name_hi": "सेक्टर 12 शोरूम",
+      "keywords": ["sector 12", "sector12", "sector barah", "सेक्टर 12", "सेक्टर बारह"] },
+    { "id": "lake", "name": "Lake Road Showroom", "name_hi": "लेक रोड शोरूम",
+      "keywords": ["lake road", "lake", "लेक रोड", "लेक"] },
+    { "id": "mall", "name": "Mall Road Showroom", "name_hi": "मॉल रोड शोरूम",
+      "keywords": ["mall road", "mall", "मॉल रोड", "मॉल"] }
+  ],
+  "categories": {
+    "sofa": { "label_hi": "सोफा", "label_obl_hi": "सोफे", "label_en": "sofa",
+      "keywords": ["sofa", "sofas", "sofe", "couch", "settee", "सोफा", "सोफे", "सोफ़ा"] },
+    "mattress": { "label_hi": "गद्दा", "label_obl_hi": "गद्दे", "label_en": "mattress",
+      "keywords": ["mattress", "matress", "gadda", "gaddha", "gadde", "गद्दा", "गद्दे", "मैट्रेस"] },
+    "bed": { "label_hi": "बेड", "label_en": "bed",
+      "keywords": ["bed", "beds", "bedroom", "palang", "बेड", "पलंग"] },
+    "dining": { "label_hi": "डाइनिंग सेट", "label_en": "dining set",
+      "keywords": ["dining", "dinning", "dining table", "khane ki mez", "डाइनिंग", "खाने की मेज"] },
+    "wardrobe": { "label_hi": "अलमारी", "label_en": "wardrobe",
+      "keywords": ["wardrobe", "almari", "almirah", "alamari", "cupboard", "अलमारी", "वार्डरोब"] }
+  },
+  "catalogue": [
+    { "id": "SF-01", "category": "sofa", "name_en": "2-Seater Fabric Sofa", "name_hi": "2 सीटर फैब्रिक सोफा", "price": 19900 },
+    { "id": "SF-02", "category": "sofa", "name_en": "3-Seater Fabric Sofa", "name_hi": "3 सीटर फैब्रिक सोफा", "price": 28500 },
+    { "id": "SF-03", "category": "sofa", "name_en": "L-Shape Corner Sofa", "name_hi": "एल शेप कॉर्नर सोफा", "price": 54900 },
+    { "id": "BD-01", "category": "bed", "name_en": "Queen Storage Bed", "name_hi": "क्वीन स्टोरेज बेड", "price": 32500 },
+    { "id": "BD-02", "category": "bed", "name_en": "King Size Wooden Bed", "name_hi": "किंग साइज़ लकड़ी का बेड", "price": 41000 },
+    { "id": "DN-01", "category": "dining", "name_en": "4-Seater Dining Set", "name_hi": "4 सीटर डाइनिंग सेट", "price": 24900 },
+    { "id": "DN-02", "category": "dining", "name_en": "6-Seater Dining Set", "name_hi": "6 सीटर डाइनिंग सेट", "price": 46500 },
+    { "id": "WD-01", "category": "wardrobe", "name_en": "2-Door Wardrobe", "name_hi": "2 दरवाज़े की अलमारी", "price": 21500 },
+    { "id": "WD-02", "category": "wardrobe", "name_en": "3-Door Sliding Wardrobe", "name_hi": "3 दरवाज़े की स्लाइडिंग अलमारी", "price": 38900 },
+    { "id": "MT-01", "category": "mattress", "name_en": "Single Orthopedic Mattress", "name_hi": "सिंगल ऑर्थोपेडिक गद्दा", "price": 9800 },
+    { "id": "MT-02", "category": "mattress", "name_en": "Queen Memory Foam Mattress", "name_hi": "क्वीन मेमोरी फोम गद्दा", "price": 17500 },
+    { "id": "MT-03", "category": "mattress", "name_en": "King Memory Foam Mattress", "name_hi": "किंग मेमोरी फोम गद्दा", "price": 22900 }
+  ],
+  "complaint_categories": {
+    "damaged": { "label_hi": "टूटा सामान", "label_en": "damaged item",
+      "keywords": ["damage", "damaged", "toota", "tuta", "tutta", "tut", "toot", "टूटा", "टूटी", "टूटे", "टूट",
+                   "crack", "cracked", "kharab", "kharaab", "खराब", "scratch", "scratched", "broken", "broke",
+                   "dent", "dented", "fatta", "फटा"] },
+    "missing_part": { "label_hi": "कम पार्ट", "label_en": "missing part",
+      "keywords": ["missing", "part nahi", "parts nahi", "screw", "incomplete", "adhura", "hardware",
+                   "अधूरा", "पार्ट नहीं", "पार्ट कम", "पार्ट", "हार्डवेयर"] },
+    "late_delivery": { "label_hi": "देर से डिलीवरी", "label_en": "late delivery",
+      "keywords": ["late", "delay", "delayed", "der", "deri", "derr", "nahi aaya", "nahin aaya", "nahi pahuncha",
+                   "abhi tak nahi", "not delivered", "not arrived", "not received", "pending", "delivery nahi",
+                   "देर", "लेट", "नहीं आया", "नहीं पहुंचा", "अभी तक नहीं", "डिलीवरी नहीं", "डिलिवरी नहीं",
+                   "kab aayega", "kab milega", "कब आएगा", "कब मिलेगा"] },
+    "installation": { "label_hi": "इंस्टॉलेशन", "label_en": "installation issue",
+      "keywords": ["installation", "install", "fitting", "assemble", "assembly", "carpenter",
+                   "इंस्टॉलेशन", "इंस्टालेशन", "इंस्टॉल", "फिटिंग", "कारपेंटर"] }
+  },
+  "intents": {
+    "greeting": ["hello", "hi", "hii", "hey", "namaste", "namaskar", "pranam", "good morning", "good evening",
+                 "good afternoon", "नमस्ते", "नमस्कार", "हेलो", "हैलो", "हाय"],
+    "thanks": ["thanks", "thank you", "dhanyavad", "dhanyawad", "shukriya", "bye", "goodbye", "alvida",
+               "धन्यवाद", "शुक्रिया", "थैंक्स", "बाय", "अलविदा"],
+    "enquiry": ["price", "kimat", "qeemat", "daam", "dam", "rate", "chahiye", "chahie", "chaiye", "dikhao",
+                "dikhaiye", "lena", "kharid", "kharidna", "buy", "want", "need", "looking", "enquiry", "inquiry",
+                "interested", "budget", "bajat", "details", "चाहिए", "चाहिये", "दाम", "कीमत", "खरीद", "खरीदना",
+                "लेना", "दिखाओ", "दिखाइए", "बजट", "जानकारी"],
+    "book_visit": ["visit", "showroom", "appointment", "book", "booking", "aana hai", "aana chahta", "aana chahti",
+                   "aaunga", "aaungi", "milne", "विज़िट", "विजिट", "शोरूम", "बुक", "बुकिंग", "अपॉइंटमेंट",
+                   "आना है", "आना चाहता", "आना चाहती", "आऊंगा", "आऊंगी"],
+    "complaint": ["shikayat", "shikayet", "complaint", "complain", "problem", "issue", "dikkat", "samasya",
+                  "pareshani", "refund", "शिकायत", "समस्या", "दिक्कत", "परेशानी", "रिफंड"],
+    "status": ["status", "kya hua", "kahan tak", "update", "track", "tracking", "स्टेटस", "अपडेट", "कहां तक",
+               "क्या हुआ"],
+    "human": ["manager", "senior", "supervisor", "human", "insaan", "insan", "representative", "malik", "owner",
+              "baat karao", "baat karwao", "kisi se baat", "मैनेजर", "सीनियर", "सुपरवाइज़र", "इंसान", "मालिक",
+              "बात कराओ", "बात करवाओ", "किसी से बात"],
+    "opt_out": ["band karo", "band kar do", "mat call", "call mat", "call na", "do not call", "dont call",
+                "don't call", "stop calling", "stop call", "unsubscribe", "dnd", "opt out", "number hata",
+                "mat karo", "phone mat", "बंद करो", "बंद कर दो", "मत कॉल", "कॉल मत", "कॉल न", "मत करो",
+                "नंबर हटा", "फोन मत"],
+    "yes": ["haan", "han", "ha", "haa", "haanji", "ji", "jee", "yes", "yeah", "yep", "ok", "okay", "theek",
+            "thik", "sahi", "correct", "confirm", "done", "bilkul", "pakka", "हाँ", "हां", "हा", "जी", "ठीक",
+            "सही", "बिल्कुल", "कन्फर्म", "पक्का", "ओके", "यस"],
+    "no": ["nahi", "nahin", "nhi", "no", "nope", "galat", "wrong", "incorrect", "na", "dobara", "change",
+           "नहीं", "नही", "ना", "गलत", "नो", "दोबारा"],
+    "flex_budget": ["pata nahi", "any", "koi bhi", "flexible", "jo bhi", "no budget", "kuch bhi", "कोई भी",
+                    "पता नहीं", "कुछ भी"]
+  },
+  "days": {
+    "today": ["aaj", "today", "आज"],
+    "tomorrow": ["kal", "tomorrow", "कल"],
+    "day_after": ["parso", "parson", "day after tomorrow", "परसों", "परसो"],
+    "weekdays": [
+      ["monday", "somvar", "somwar", "सोमवार"],
+      ["tuesday", "mangalvar", "mangalwar", "मंगलवार"],
+      ["wednesday", "budhvar", "budhwar", "बुधवार"],
+      ["thursday", "guruvar", "guruwar", "veervar", "गुरुवार", "बृहस्पतिवार"],
+      ["friday", "shukravar", "shukrawar", "शुक्रवार"],
+      ["saturday", "shanivar", "shaniwar", "शनिवार"],
+      ["sunday", "ravivar", "raviwar", "itwar", "रविवार"]
+    ]
+  },
+  "dayparts": {
+    "morning": { "keywords": ["subah", "morning", "सुबह"], "default": "11:00" },
+    "afternoon": { "keywords": ["dopahar", "afternoon", "दोपहर"], "default": "14:00" },
+    "evening": { "keywords": ["shaam", "evening", "शाम"], "default": "17:00" }
+  },
+  "months": [
+    { "hi": "जनवरी", "en": "January", "names": ["jan", "january", "janvari", "जनवरी"] },
+    { "hi": "फ़रवरी", "en": "February", "names": ["feb", "february", "farvari", "फरवरी"] },
+    { "hi": "मार्च", "en": "March", "names": ["mar", "march", "मार्च"] },
+    { "hi": "अप्रैल", "en": "April", "names": ["apr", "april", "april", "अप्रैल"] },
+    { "hi": "मई", "en": "May", "names": ["may", "mai", "मई"] },
+    { "hi": "जून", "en": "June", "names": ["jun", "june", "जून"] },
+    { "hi": "जुलाई", "en": "July", "names": ["jul", "july", "julai", "जुलाई"] },
+    { "hi": "अगस्त", "en": "August", "names": ["aug", "august", "agast", "अगस्त"] },
+    { "hi": "सितंबर", "en": "September", "names": ["sep", "sept", "september", "sitambar", "सितंबर"] },
+    { "hi": "अक्टूबर", "en": "October", "names": ["oct", "october", "aktubar", "अक्टूबर"] },
+    { "hi": "नवंबर", "en": "November", "names": ["nov", "november", "navambar", "नवंबर"] },
+    { "hi": "दिसंबर", "en": "December", "names": ["dec", "december", "disambar", "दिसंबर"] }
+  ],
+  "status_text": {
+    "Open": { "hi": "खुला है और टीम देख रही है", "en": "open and the team is reviewing it" },
+    "In progress": { "hi": "प्रक्रिया में है", "en": "in progress" },
+    "Resolved": { "hi": "हल हो चुका है", "en": "resolved" },
+    "Confirmed": { "hi": "कन्फर्म है", "en": "confirmed" }
+  },
+  "strings": {
+    "greeting": {
+      "hi": "नमस्ते! हियर्थ एंड होम में आपका स्वागत है। सोफा, बेड, शोरूम विज़िट या शिकायत — किसमें मदद करूँ?",
+      "en": "Hello! Welcome to Hearth & Home. I can help with furniture, showroom visits or complaints. What do you need?"
+    },
+    "noise": {
+      "hi": "आवाज़ साफ़ नहीं आई, दोबारा बोलें।",
+      "en": "I couldn't hear that clearly. Please say it again."
+    },
+    "unclear": {
+      "hi": "मैं इसे कन्फर्म करके बताऊँगी। क्या फर्नीचर, विज़िट या शिकायत में मदद करूँ?",
+      "en": "I will confirm that and get back to you. Can I help with furniture, a visit or a complaint?"
+    },
+    "callback_fail": {
+      "hi": "आवाज़ साफ़ नहीं आ रही। हम 10 मिनट में आपको कॉल करेंगे।",
+      "en": "The line is not clear. We will call you back in 10 minutes."
+    },
+    "ask_product": {
+      "hi": "आपको कौन सा फर्नीचर चाहिए — सोफा, बेड, डाइनिंग सेट, अलमारी या गद्दा?",
+      "en": "Which furniture do you want — sofa, bed, dining set, wardrobe or mattress?"
+    },
+    "ask_budget": {
+      "hi": "{product} के लिए आपका बजट कितना है?",
+      "en": "What is your budget for the {product}?"
+    },
+    "suggest": {
+      "hi": "मेरे पास {a} {pa} रुपये और {b} {pb} रुपये में है। शोरूम विज़िट बुक करूँ?",
+      "en": "I have {a} at Rs {pa} and {b} at Rs {pb}. Shall I book a showroom visit?"
+    },
+    "suggest_near": {
+      "hi": "इस बजट के पास ये हैं: {a} {pa} रुपये, {b} {pb} रुपये। विज़िट बुक करूँ?",
+      "en": "Closest to that budget: {a} at Rs {pa}, {b} at Rs {pb}. Book a visit?"
+    },
+    "ask_day": {
+      "hi": "आप किस दिन शोरूम आना चाहेंगे?",
+      "en": "Which day would you like to visit the showroom?"
+    },
+    "reask_day": {
+      "hi": "ठीक है, दोबारा बताइए — किस दिन और किस समय आएँगे?",
+      "en": "Okay, tell me again — which day and time will you come?"
+    },
+    "ask_time": {
+      "hi": "{day} को किस समय आएँगे? शोरूम सुबह 10 से रात 8 बजे तक खुला है।",
+      "en": "What time on {day}? The showroom is open 10 AM to 8 PM."
+    },
+    "time_out_of_hours": {
+      "hi": "शोरूम सुबह 10 से रात 8 बजे तक खुला है। कृपया इस बीच का समय बताएँ।",
+      "en": "The showroom is open 10 AM to 8 PM. Please pick a time in between."
+    },
+    "ask_showroom": {
+      "hi": "कौन सा शोरूम सही रहेगा — सेक्टर 12, लेक रोड या मॉल रोड?",
+      "en": "Which showroom suits you — Sector 12, Lake Road or Mall Road?"
+    },
+    "confirm_booking": {
+      "hi": "{showroom}, {day}, {time}। बुकिंग कन्फर्म करूँ?",
+      "en": "{showroom}, {day}, {time}. Shall I confirm the booking?"
+    },
+    "booking_done": {
+      "hi": "बुकिंग पक्की हो गई। नंबर {sid}। आपका इंतज़ार रहेगा।",
+      "en": "Booking confirmed. Number {sid}. We look forward to seeing you."
+    },
+    "ask_category": {
+      "hi": "क्या दिक्कत है — सामान टूटा आया, पार्ट कम है, डिलीवरी लेट है या इंस्टॉलेशन की समस्या?",
+      "en": "What is the issue — damaged item, missing part, late delivery or installation problem?"
+    },
+    "ask_contact": {
+      "hi": "आपका 10 अंकों का फोन नंबर या ऑर्डर नंबर एक-एक अंक करके बताइए।",
+      "en": "Please tell me your 10 digit phone number or order number, digit by digit."
+    },
+    "contact_incomplete": {
+      "hi": "नंबर पूरा सुनाई नहीं दिया। कृपया 10 अंकों का नंबर एक-एक अंक बोलें।",
+      "en": "I did not catch the full number. Please say all 10 digits, one by one."
+    },
+    "confirm_contact": {
+      "hi": "मैंने सुना: {digits}। क्या यह सही है?",
+      "en": "I heard: {digits}. Is that correct?"
+    },
+    "contact_wrong": {
+      "hi": "कोई बात नहीं, कृपया नंबर दोबारा बताइए।",
+      "en": "No problem, please say the number again."
+    },
+    "ticket_done": {
+      "hi": "{category} की शिकायत दर्ज हो गई। टिकट नंबर {sid}। क्या आपने नोट कर लिया?",
+      "en": "Your {category} complaint is registered. Ticket number {sid}. Did you note it down?"
+    },
+    "ticket_ack": {
+      "hi": "धन्यवाद! हमारी टीम 24 घंटे में आपसे संपर्क करेगी।",
+      "en": "Thank you! Our team will contact you within 24 hours."
+    },
+    "ticket_reread": {
+      "hi": "टिकट नंबर फिर से: {sid}।",
+      "en": "Ticket number again: {sid}."
+    },
+    "ask_status_id": {
+      "hi": "कृपया अपना टिकट नंबर या फोन नंबर बताइए।",
+      "en": "Please tell me your ticket number or phone number."
+    },
+    "status_ticket": {
+      "hi": "टिकट {sid} अभी {status}।",
+      "en": "Ticket {sid} is currently {status}."
+    },
+    "status_booking": {
+      "hi": "बुकिंग {sid}, {showroom}, {when}, अभी {status}।",
+      "en": "Booking {sid} at {showroom}, {when}, is {status}."
+    },
+    "status_unknown": {
+      "hi": "यह नंबर मुझे नहीं मिला। मैं इसे कन्फर्म करके बताऊँगी।",
+      "en": "I could not find that number. I will confirm and get back to you."
+    },
+    "human": {
+      "hi": "ठीक है, मैनेजर के लिए कॉलबैक दर्ज कर दिया। वे 10 मिनट में कॉल करेंगे।",
+      "en": "Okay, I have queued a callback from a manager. They will call within 10 minutes."
+    },
+    "opt_out": {
+      "hi": "ठीक है, आपको अब कॉल नहीं की जाएगी। धन्यवाद।",
+      "en": "Okay, you will not be called again. Thank you."
+    },
+    "turn_limit": {
+      "hi": "बातचीत लंबी हो गई है। हमारी टीम आपको कॉल करेगी। धन्यवाद।",
+      "en": "This conversation has run long. Our team will call you. Thank you."
+    },
+    "goodbye": {
+      "hi": "धन्यवाद! हियर्थ एंड होम चुनने के लिए शुक्रिया।",
+      "en": "Thank you for choosing Hearth & Home!"
+    },
+    "declined": {
+      "hi": "ठीक है। और कोई मदद चाहिए तो बताइए।",
+      "en": "Okay. Tell me if you need any other help."
+    },
+    "outbound_open": {
+      "hi": "नमस्ते, हियर्थ एंड होम से बोल रही हूँ। आपने पहले सोफा देखा था — क्या अब भी चाहिए?",
+      "en": "Hello, calling from Hearth & Home. You looked at a sofa earlier. Are you still interested?"
+    },
+    "summary": {
+      "hi": "आज {enq} पूछताछ, {vis} विज़िट बुक, {com} शिकायत और {cb} कॉलबैक।",
+      "en": "Today: {enq} enquiries, {vis} visits booked, {com} complaints and {cb} callbacks."
+    }
+  },
+  "acks": {
+    "hi": ["जी, बिल्कुल।", "अच्छा, समझ गई।", "ठीक है जी।", "बहुत बढ़िया!"],
+    "en": ["Sure.", "Got it.", "Alright.", "Of course."],
+    "keys": ["ask_budget", "ask_time", "ask_showroom", "ask_contact", "ask_day"]
+  },
+  "variants": {
+    "greeting": {
+      "hi": ["नमस्ते! मैं आरोही, हियर्थ एंड होम से बोल रही हूँ। फर्नीचर, शोरूम विज़िट या शिकायत — कैसे मदद करूँ?"],
+      "en": ["Hi, I'm Aarohi from Hearth & Home. How can I help — furniture, a visit or a complaint?"]
+    },
+    "noise": {
+      "hi": ["माफ़ कीजिए, आवाज़ साफ़ नहीं आई। एक बार फिर बोलेंगे?", "लाइन में थोड़ी दिक्कत है, आवाज़ साफ़ नहीं आई। दोबारा बताइए।"],
+      "en": ["Sorry, the line broke up. Could you repeat that?", "I missed that, the audio was not clear. Please say it again."]
+    },
+    "unclear": {
+      "hi": ["यह मुझे पक्का नहीं पता, मैं कन्फर्म करके बताऊँगी। फर्नीचर, विज़िट या शिकायत में मदद करूँ?"],
+      "en": ["I am not sure about that, so I will confirm and tell you. Can I help with furniture, a visit or a complaint?"]
+    },
+    "ask_product": {
+      "hi": ["आप कौन सा फर्नीचर देख रहे हैं — सोफा, बेड, डाइनिंग, अलमारी या गद्दा?"],
+      "en": ["What are you looking for — sofa, bed, dining set, wardrobe or mattress?"]
+    },
+    "ask_budget": {
+      "hi": ["{product} के लिए आप कितना बजट सोच रहे हैं?", "{product} में आपका बजट लगभग कितना रहेगा?"],
+      "en": ["Roughly what budget do you have in mind for the {product}?"]
+    },
+    "suggest": {
+      "hi": ["दो अच्छे ऑप्शन — {a}, {pa} रुपये का, और {b}, {pb} रुपये का। देखने आना चाहेंगे?"],
+      "en": ["Two options: {a} at Rs {pa} and {b} at Rs {pb}. Want to see them?"]
+    },
+    "ask_day": {
+      "hi": ["आप किस दिन आ सकते हैं — आज, कल या कोई और दिन?"],
+      "en": ["Which day works for you?"]
+    },
+    "declined": {
+      "hi": ["कोई बात नहीं। कुछ और चाहिए तो बताइए।"],
+      "en": ["No problem. Tell me if you need anything else."]
+    },
+    "ticket_ack": {
+      "hi": ["शुक्रिया! हमारी टीम 24 घंटे में आपको कॉल करेगी। और कोई मदद?"],
+      "en": ["Thanks! Our team will call you within 24 hours. Anything else?"]
+    }
+  },
+  "samples": [
+    { "label": "सोफा चाहिए", "text": "मुझे तीन सीटर सोफा चाहिए" },
+    { "label": "Hinglish enquiry", "text": "mujhe teen seater sofa chahiye, budget 30 hazaar" },
+    { "label": "Visit book", "text": "kal shaam 5 baje Lake Road showroom aana hai" },
+    { "label": "Complaint", "text": "mera bed tuta hua aaya hai" },
+    { "label": "Ticket status", "text": "HH-T-0001 ka status batao" },
+    { "label": "Manager", "text": "manager se baat karao" },
+    { "label": "Opt-out", "text": "mat call karo" }
+  ],
+  "test_cases": {
+    "noisy_line": "",
+    "accent_spelling": "mujhe thri seetar sofa chaiye bajat tees hajar",
+    "misheard_number": ["mera sofa tuta hua aaya", "mera number 98765 4321 hai"]
+  },
+  "sample_data": {
+    "calls": [
+      { "name": "Meera Iyer", "turns": 7, "intent": "book_visit", "minutes_ago": 55, "outcome": "booking" },
+      { "name": "Rohan Das", "turns": 5, "intent": "complaint", "minutes_ago": 130, "outcome": "ticket" },
+      { "name": "Sunita Rao", "turns": 3, "intent": "enquiry", "minutes_ago": 210, "outcome": "none" }
+    ],
+    "tickets": [
+      { "category": "late_delivery", "status": "In progress", "contact": "9800000001" },
+      { "category": "damaged", "status": "Open", "contact": "9800000002" }
+    ],
+    "bookings": [
+      { "showroom": "Mall Road Showroom", "days_ahead": 2, "time": "16:00" }
+    ]
+  }
+}
