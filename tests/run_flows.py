@@ -45,7 +45,7 @@ def test_strings() -> None:
     for key, langs in THEME["strings"].items():
         for lang, text in langs.items():
             filled = text.format(**{k: "x y" for k in ("product", "a", "b", "pa", "pb", "day", "time", "showroom",
-                                                       "sid", "digits", "category", "status", "when", "enq", "vis",
+                                                       "sid", "digits", "category", "status", "when", "enq", "vis", "name",
                                                        "com", "cb")})
             long = len(filled.split()) > THEME["max_words"] + 6  # placeholders expand to ~3 words
             check(not long, "%s/%s is short enough" % (key, lang))
@@ -80,10 +80,15 @@ def test_visit() -> None:
     c.say("kal shaam 5 baje showroom aana hai")
     check(c.last["state"] == "COLLECT_SHOWROOM", "day and time understood in one sentence")
     c.say("Lake Road")
+    check(c.last["state"] == "COLLECT_NAME", "asks the caller's name before confirming")
+    c.say("mera naam Rohit Sharma hai")
     check(c.last["state"] == "CONFIRM_BOOKING", "repeats details back for confirmation")
     c.say("haan")
     card = c.card("booking")
     check(card.get("status") == "Confirmed" and card.get("when", "").endswith("17:00"), "booking card created at 17:00")
+    check(card.get("name") == "Rohit Sharma" and "Rohit" in c.last["reply_text"], "name is stored and used in the reply")
+    c.say("booking cancel karo")
+    check(c.card("booking").get("status") == "Cancelled", "cancel finds the session's latest booking")
     check("," in c.last["reply_text"] and "शून्य" in c.last["reply_text"], "booking id read digit by digit")
 
 
@@ -107,6 +112,24 @@ def test_complaint_and_status() -> None:
     check(s.card("ticket").get("ticket_id") == ticket["ticket_id"], "status lookup finds the new ticket")
     s.say("HH-T-9999 status")
     check("कन्फर्म" in s.last["reply_text"], "unknown id answers 'I will confirm' instead of inventing")
+
+
+def test_faq() -> None:
+    print("faq answers do not break the current step")
+    c = Chat("faq")
+    c.say("mujhe sofa chahiye")
+    c.say("warranty kitni milti hai")
+    check(c.last["intent"] == "faq" and "वारंटी" in c.last["reply_text"], "warranty question answered")
+    check(c.last["state"] == "COLLECT_BUDGET", "still waiting for the budget afterwards")
+    c.say("showroom ka timing kya hai")
+    check(c.last["intent"] == "faq" and "10" in c.last["reply_text"], "timing beats the visit-booking keyword")
+    c.say("aap kaun ho")
+    check(c.last["intent"] == "faq", "'who are you' answered")
+    c.say("warranty mein mera sofa tuta hua aaya")
+    check(c.last["intent"] == "complaint", "a complaint that mentions warranty is still a complaint")
+    for entry in THEME["faqs"]:
+        for lang in ("hi", "en"):
+            check(len(entry[lang].split()) <= THEME["max_words"], "faq %s/%s under word limit" % (entry["id"], lang))
 
 
 def test_escalation_optout_noise() -> None:
@@ -155,7 +178,7 @@ def test_outbound_and_unknown_cards() -> None:
 
 
 if __name__ == "__main__":
-    for fn in (test_strings, test_variants_fit, test_enquiry, test_visit, test_complaint_and_status, test_escalation_optout_noise,
+    for fn in (test_strings, test_variants_fit, test_enquiry, test_visit, test_complaint_and_status, test_faq, test_escalation_optout_noise,
                test_language_and_cap, test_outbound_and_unknown_cards):
         fn()
     print("\n%d failure(s)" % len(FAILURES))

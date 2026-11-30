@@ -113,9 +113,11 @@ def add_ticket(sess: Optional[Session], category: str, contact: Optional[str], s
 
 
 def add_booking(sess: Optional[Session], showroom: str, when: str, status: str = "Confirmed",
-                source: str = "backup") -> Dict[str, Any]:
+                source: str = "backup", name: Optional[str] = None) -> Dict[str, Any]:
     booking = {"type": "booking", "booking_id": _next_id("booking"), "showroom": showroom, "when": when,
                "status": status, "source": source}
+    if name:
+        booking["name"] = name
     BOOKINGS.append(booking)
     if sess:
         sess.booking_ids.append(booking["booking_id"])

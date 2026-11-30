@@ -76,6 +76,7 @@
                   "pareshani", "refund", "शिकायत", "समस्या", "दिक्कत", "परेशानी", "रिफंड"],
     "status": ["status", "kya hua", "kahan tak", "update", "track", "tracking", "स्टेटस", "अपडेट", "कहां तक",
                "क्या हुआ"],
+    "cancel": ["cancel", "cancle", "radd", "raddh", "रद्द", "कैंसिल", "कैन्सल"],
     "human": ["manager", "senior", "supervisor", "human", "insaan", "insan", "representative", "malik", "owner",
               "baat karao", "baat karwao", "kisi se baat", "मैनेजर", "सीनियर", "सुपरवाइज़र", "इंसान", "मालिक",
               "बात कराओ", "बात करवाओ", "किसी से बात"],
@@ -263,11 +264,61 @@
       "hi": "नमस्ते, हियर्थ एंड होम से बोल रही हूँ। आपने पहले सोफा देखा था — क्या अब भी चाहिए?",
       "en": "Hello, calling from Hearth & Home. You looked at a sofa earlier. Are you still interested?"
     },
+    "ask_name": {
+      "hi": "बुकिंग के लिए आपका नाम क्या है?",
+      "en": "May I have your name for the booking?"
+    },
+    "booking_done_named": {
+      "hi": "धन्यवाद {name}, बुकिंग पक्की हो गई। नंबर {sid}। आपका इंतज़ार रहेगा।",
+      "en": "Thank you {name}, your booking is confirmed. Number {sid}. We look forward to seeing you."
+    },
+    "cancel_done": {
+      "hi": "ठीक है, बुकिंग {sid} रद्द कर दी गई है। दोबारा आना चाहें तो बताइएगा।",
+      "en": "Okay, booking {sid} has been cancelled. Tell me if you want to rebook."
+    },
+    "cancel_none": {
+      "hi": "मुझे कोई बुकिंग नहीं मिली। कृपया बुकिंग नंबर बताइए।",
+      "en": "I could not find a booking. Please tell me the booking number."
+    },
     "summary": {
       "hi": "आज {enq} पूछताछ, {vis} विज़िट बुक, {com} शिकायत और {cb} कॉलबैक।",
       "en": "Today: {enq} enquiries, {vis} visits booked, {com} complaints and {cb} callbacks."
     }
   },
+  "faqs": [
+    { "id": "hours",
+      "keywords": ["timing", "timings", "samay kya", "time kya", "showroom ka time", "showroom ka samay", "open kab", "kab tak khula", "kitne baje", "khule rehte", "opening hours", "open hours", "समय क्या", "कब तक खुला", "कितने बजे", "खुले रहते", "खुलता है"],
+      "hi": "हमारे सभी शोरूम हफ़्ते के सातों दिन सुबह 10 से रात 8 बजे तक खुले रहते हैं।",
+      "en": "All our showrooms are open seven days a week, from 10 AM to 8 PM." },
+    { "id": "location",
+      "keywords": ["address", "kahan hai", "kaha hai", "where are you", "location", "कहां है", "कहां हैं", "पता क्या", "पता बताइए"],
+      "hi": "हमारे तीन शोरूम हैं — सेक्टर 12, लेक रोड और मॉल रोड। आप किसमें आना चाहेंगे?",
+      "en": "We have three showrooms: Sector 12, Lake Road and Mall Road. Which would you like to visit?" },
+    { "id": "delivery",
+      "keywords": ["delivery charge", "delivery kitne din", "delivery mein kitne", "kitne din mein", "free delivery", "delivery free", "delivery time", "डिलीवरी चार्ज", "कितने दिन में", "डिलीवरी कितने", "फ्री डिलीवरी"],
+      "hi": "शहर में डिलीवरी आमतौर पर 5 से 7 दिन में होती है, और 30 हज़ार से ऊपर के ऑर्डर पर फ्री है।",
+      "en": "City delivery usually takes 5 to 7 days, and it is free on orders above 30 thousand rupees." },
+    { "id": "warranty",
+      "keywords": ["warranty", "guarantee", "वारंटी", "गारंटी"],
+      "hi": "सभी फर्नीचर पर 2 साल की वारंटी मिलती है, और गद्दों पर 5 साल की।",
+      "en": "All furniture comes with a 2 year warranty, and mattresses with 5 years." },
+    { "id": "emi",
+      "keywords": ["emi", "installment", "instalment", "kisht", "ईएमआई", "किस्त", "किश्त"],
+      "hi": "15 हज़ार से ऊपर के ऑर्डर पर 6 महीने की नो-कॉस्ट ईएमआई उपलब्ध है।",
+      "en": "No-cost EMI for 6 months is available on orders above 15 thousand rupees." },
+    { "id": "return_policy",
+      "keywords": ["return policy", "exchange", "wapsi", "replace", "वापसी", "रिप्लेस", "एक्सचेंज"],
+      "hi": "सामान मिलने के 7 दिन के अंदर आप उसे बदल या वापस कर सकते हैं।",
+      "en": "You can exchange or return an item within 7 days of receiving it." },
+    { "id": "about",
+      "keywords": ["kaun ho", "kaun bol", "who are you", "aap kaun", "aapka naam kya", "tumhara naam", "आप कौन", "कौन बोल", "आपका नाम"],
+      "hi": "मैं आरोही हूँ, हियर्थ एंड होम की वॉइस असिस्टेंट। मैं फर्नीचर, विज़िट और शिकायत में मदद करती हूँ।",
+      "en": "I am Aarohi, the voice assistant for Hearth & Home. I help with furniture, visits and complaints." },
+    { "id": "howare",
+      "keywords": ["kaise ho", "kaisi ho", "how are you", "aap kaise", "कैसे हो", "कैसी हो", "कैसे हैं"],
+      "hi": "मैं बिल्कुल ठीक हूँ, शुक्रिया! बताइए, आज मैं आपकी क्या मदद करूँ?",
+      "en": "I am doing well, thank you! How can I help you today?" }
+  ],
   "acks": {
     "hi": ["जी, बिल्कुल।", "अच्छा, समझ गई।", "ठीक है जी।", "बहुत बढ़िया!"],
     "en": ["Sure.", "Got it.", "Alright.", "Of course."],

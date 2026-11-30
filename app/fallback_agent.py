@@ -84,6 +84,20 @@ def has(norm: str, words: List[str]) -> bool:
     return False
 
 
+FAQS = [(f["id"], _kws(f["keywords"]), f) for f in THEME["faqs"]]
+_NAME_RE = re.compile(r"^[a-zऀ-ॿ]+$")
+NAME_STOP = set(_kws(["hai", "hain", "hu", "hoon", "hun", "है", "हूं", "ji", "जी", "is", "the", "my", "name", "mera",
+                      "naam", "main", "mai", "i", "am", "मेरा", "नाम", "मैं", "aap", "sir", "madam", "bolo", "bol"]))
+NAME_BLOCK = {w for words in list(KW.values()) + list(PRODUCT_KW.values()) + list(SHOWROOM_KW.values())
+              for w in words if " " not in w}
+
+
+def extract_name(norm: str) -> Optional[str]:
+    """Pick a 1-3 word first/last name out of 'mera naam Rohit hai' or just 'Rohit Sharma'."""
+    words = [t for t in norm.split() if _NAME_RE.match(t) and t not in NAME_STOP and t not in NAME_BLOCK]
+    return " ".join(w.capitalize() for w in words[:3]) if words else None
+
+
 # ---------------------------------------------------------------- entity parsing
 
 def _num(token: str) -> Optional[float]:
@@ -197,6 +211,8 @@ class Parsed:
     time: Optional[str] = None
     showroom: Optional[str] = None
     category: Optional[str] = None
+    faq: Optional[str] = None
+    name: Optional[str] = None
     intents: set = field(default_factory=set)
     yes: bool = False
     no: bool = False
@@ -204,7 +220,7 @@ class Parsed:
     @property
     def has_entity(self) -> bool:
         return bool(self.product or self.budget or self.flex or self.day or self.time or self.showroom
-                    or self.category or self.digits or self.ids)
+                    or self.category or self.digits or self.ids or self.name)
 
 
 def parse(raw: str, sess: Session) -> Parsed:
@@ -213,9 +229,15 @@ def parse(raw: str, sess: Session) -> Parsed:
     norm = normalize(_ID_RE.sub(" ", pre))
     p = Parsed(raw=raw or "", norm=norm, tokens=norm.split(), ids=ids)
     p.digits = extract_digits(p.tokens)
-    for name in ("greeting", "thanks", "enquiry", "book_visit", "complaint", "status", "human", "opt_out"):
+    for name in ("greeting", "thanks", "enquiry", "book_visit", "complaint", "status", "cancel", "human", "opt_out"):
         if has(norm, KW[name]):
             p.intents.add(name)
+    if sess.state != "COLLECT_NAME":  # while we are asking for a name, "aapka naam" etc. is not a question
+        p.faq = next((fid for fid, words, _ in FAQS if has(norm, words)), None)
+        if p.faq:
+            p.intents.add("faq")
+    else:
+        p.name = extract_name(norm)
     if ids:
         p.intents.add("status")
     p.yes, p.no = has(norm, KW["yes"]), has(norm, KW["no"])
@@ -372,6 +394,12 @@ def flow_visit(sess: Session, p: Parsed) -> Dict[str, Any]:
         return _out(sess, say(sess, "ask_time", day=day_label(sess, slots["day"])), "book_visit", "COLLECT_TIME")
     if "showroom" not in slots:
         return _out(sess, say(sess, "ask_showroom"), "book_visit", "COLLECT_SHOWROOM")
+    if p.name:
+        slots["name"] = p.name
+    if "name" not in slots:
+        if sess.state == "COLLECT_NAME":
+            return _fail(sess, "ask_name", "book_visit")
+        return _out(sess, say(sess, "ask_name"), "book_visit", "COLLECT_NAME")
     room = SHOWROOMS[slots["showroom"]]
     text = say(sess, "confirm_booking", showroom=room["name_hi"] if sess.lang == "hi" else room["name"],
                day=day_label(sess, slots["day"]), time=time_label(sess, slots["time"]))
@@ -381,11 +409,34 @@ def flow_visit(sess: Session, p: Parsed) -> Dict[str, Any]:
 def _confirm_booking(sess: Session) -> Dict[str, Any]:
     slots = sess.slots
     room = SHOWROOMS[slots["showroom"]]["name"]
-    card = store.add_booking(sess, room, "%s %s" % (slots["day"].isoformat(), slots["time"]))
-    for key in ("day", "time", "showroom"):
+    name = slots.get("name")
+    card = store.add_booking(sess, room, "%s %s" % (slots["day"].isoformat(), slots["time"]), name=name)
+    for key in ("day", "time", "showroom"):   # the name is kept: the same caller may book again
         slots.pop(key, None)
-    text = say(sess, "booking_done", sid=spoken_id(sess, card["booking_id"]))
+    sid = spoken_id(sess, card["booking_id"])
+    text = say(sess, "booking_done_named", name=name, sid=sid) if name else say(sess, "booking_done", sid=sid)
     return _out(sess, text, "book_visit", "DONE", [card])
+
+
+def flow_cancel(sess: Session, p: Parsed) -> Dict[str, Any]:
+    """Cancel the booking named by id, or else the most recent booking of this session."""
+    sess.intent = "cancel"
+    booking = None
+    if p.ids and p.ids[0][0] == "V":
+        booking = store.find_booking("%s-%s" % (THEME["prefixes"]["booking"], p.ids[0][1]))
+    elif sess.booking_ids:
+        booking = store.find_booking(sess.booking_ids[-1])
+    if not booking:
+        return _out(sess, say(sess, "cancel_none"), "cancel", "IDLE")
+    booking["status"] = "Cancelled"
+    return _out(sess, say(sess, "cancel_done", sid=spoken_id(sess, booking["booking_id"])), "cancel", "IDLE",
+                [store.public(booking)])
+
+
+def flow_faq(sess: Session, p: Parsed) -> Dict[str, Any]:
+    """Answer a policy question from theme.json without losing the step the caller was on."""
+    entry = next(f for fid, _, f in FAQS if fid == p.faq)
+    return _out(sess, _limit(entry[sess.lang]), "faq", None)
 
 
 def flow_complaint(sess: Session, p: Parsed) -> Dict[str, Any]:
@@ -531,9 +582,9 @@ def route(sess: Session, p: Parsed) -> Dict[str, Any]:
         card = store.add_callback(sess, "customer asked for a manager")
         return _out(sess, say(sess, "human"), "escalate", "ESCALATED", [card])
     state_intent = {"COLLECT_PRODUCT": "enquiry", "COLLECT_BUDGET": "enquiry", "COLLECT_DAY": "book_visit",
-                    "COLLECT_TIME": "book_visit", "COLLECT_SHOWROOM": "book_visit",
+                    "COLLECT_TIME": "book_visit", "COLLECT_SHOWROOM": "book_visit", "COLLECT_NAME": "book_visit",
                     "COLLECT_CATEGORY": "complaint", "COLLECT_CONTACT": "complaint", "COLLECT_STATUS_ID": "status"}
-    explicit = [name for name in ("status", "complaint", "book_visit", "enquiry") if name in p.intents]
+    explicit = [name for name in ("status", "cancel", "complaint", "faq", "book_visit", "enquiry") if name in p.intents]
     if explicit:
         chosen = explicit[0]
     elif sess.state in state_intent and p.has_entity:
@@ -548,7 +599,8 @@ def route(sess: Session, p: Parsed) -> Dict[str, Any]:
         return _out(sess, say(sess, "goodbye"), "goodbye", "DONE", end=True)
     else:
         return _fail(sess, "unclear")
-    flows = {"status": flow_status, "complaint": flow_complaint, "book_visit": flow_visit, "enquiry": flow_enquiry}
+    flows = {"status": flow_status, "cancel": flow_cancel, "complaint": flow_complaint, "faq": flow_faq,
+             "book_visit": flow_visit, "enquiry": flow_enquiry}
     return flows[chosen](sess, p)
 
 

@@ -106,7 +106,7 @@ h3 { font-size: 22px; font-weight: 700; }
   background: rgba(255, 255, 255, .1); color: var(--text2); white-space: nowrap; }
 .pill.open, .pill.queued, .pill.callback-queued, .pill.in-progress { background: rgba(234, 179, 8, .2); border-color: rgba(234, 179, 8, .3); color: #fde047; }
 .pill.confirmed, .pill.resolved, .pill.completed, .pill.visit-booked { background: rgba(34, 197, 94, .2); border-color: rgba(34, 197, 94, .3); color: #86efac; }
-.pill.opted-out, .pill.escalated-to-human { background: rgba(239, 68, 68, .2); border-color: rgba(239, 68, 68, .3); color: #fca5a5; }
+.pill.opted-out, .pill.escalated-to-human, .pill.cancelled { background: rgba(239, 68, 68, .2); border-color: rgba(239, 68, 68, .3); color: #fca5a5; }
 .pill.ticket-created { background: rgba(249, 115, 22, .2); border-color: rgba(249, 115, 22, .3); color: #fdba74; }
 .tag { display: inline-block; padding: 2px 8px; border-radius: 8px; background: rgba(255, 255, 255, .08); font-size: 12px;
   font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--text2); }

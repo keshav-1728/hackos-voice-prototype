@@ -46,7 +46,7 @@
     } else if (kind === "booking") {
       box.appendChild(el("div", "kind", "Showroom visit"));
       box.appendChild(el("div", "big", card.booking_id || "-"));
-      rows = [["Showroom", card.showroom], ["When", card.when], ["Status", card.status]];
+      rows = [["Name", card.name], ["Showroom", card.showroom], ["When", card.when], ["Status", card.status]];
     } else if (kind === "callback") {
       box.appendChild(el("div", "kind", "Callback"));
       box.appendChild(el("div", "big", card.callback_id || "Callback queued"));
@@ -314,7 +314,7 @@
         return recCard(t, "Ticket", t.ticket_id, [["Category", pretty(t.category)], ["Contact", t.contact], ["Status", t.status], ["Created", t.created]]);
       });
       fillList("bookingList", d.bookings, function (b) {
-        return recCard(b, "Visit", b.booking_id, [["Showroom", b.showroom], ["When", b.when], ["Status", b.status]]);
+        return recCard(b, "Visit", b.booking_id, [["Name", b.name], ["Showroom", b.showroom], ["When", b.when], ["Status", b.status]]);
       });
       fillList("callbackList", d.callbacks, function (c) {
         return recCard(c, "Callback", c.callback_id, [["Reason", c.reason], ["Call in", c.eta], ["Status", c.status]]);
